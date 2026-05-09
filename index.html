@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>燃火科技 - 专业短视频代运营服务</title>
+    <script src="https://cdn.tailwindcss.com"></script>  
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"   rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E293B',
+                        secondary: '#3B82F6',
+                        accent: '#06B6D4',
+                        dark: '#0F172A',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .glass-effect {
+                backdrop-filter: blur(12px);
+                background-color: rgba(15, 23, 42, 0.7);
+            }
+            .section-padding {
+                @apply py-16 md:py-24;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:shadow-accent/20;
+            }
+        }
+    </style>
+    <style>
+        /* 粒子动画背景 */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(6, 182, 212, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        /* 几何装饰元素 */
+        .geometry {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 1px solid rgba(6, 182, 212, 0.1);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        
+        .geometry-1 {
+            top: 20%;
+            left: 10%;
+            animation: rotate 20s infinite linear;
+        }
+        
+        .geometry-2 {
+            bottom: 10%;
+            right: 15%;
+            width: 300px;
+            height: 300px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: rotate 30s infinite linear reverse;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* 滚动进度条 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1E293B;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #3B82F6, #06B6D4);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="font-inter text-light bg-dark overflow-x-hidden">
+    <!-- 粒子背景 -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- 几何装饰元素 -->
+    <div class="geometry geometry-1"></div>
+    <div class="geometry geometry-2"></div>
+
+    <!-- 导航栏 -->
+    <header class="fixed top-0 left-0 right-0 glass-effect z-50 border-b border-white/10">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
+                    <i class="fa fa-play-circle text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold bg-gradient-to-r from-secondary to-accent text-gradient">燃火科技</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#services" class="text-white/80 hover:text-accent transition-colors">核心业务</a>
+                <a href="#packages" class="text-white/80 hover:text-accent transition-colors">标准套餐</a>
+                <a href="#solutions" class="text-white/80 hover:text-accent transition-colors">定制方案</a>
+                <a href="#process" class="text-white/80 hover:text-accent transition-colors">交付流程</a>
+            </nav>
+            
+            <!-- 联系按钮 -->
+            <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="hidden md:block bg-gradient-to-r from-secondary to-accent hover:opacity-90 text-white px-5 py-2 rounded-md transition-all shadow-lg shadow-accent/20">
+                立即咨询
+            </a>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-white">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden glass-effect border-b border-white/10 absolute w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#services" class="text-white/80 hover:text-accent py-2 transition-colors">核心业务</a>
+                <a href="#packages" class="text-white/80 hover:text-accent py-2 transition-colors">标准套餐</a>
+                <a href="#solutions" class="text-white/80 hover:text-accent py-2 transition-colors">定制方案</a>
+                <a href="#process" class="text-white/80 hover:text-accent py-2 transition-colors">交付流程</a>
+                <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="bg-gradient-to-r from-secondary to-accent hover:opacity-90 text-white px-5 py-2 rounded-md transition-all text-center">
+                    立即咨询
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="pt-28 pb-16 md:pt-36 md:pb-24 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight">
+                        <span class="bg-gradient-to-r from-secondary to-accent text-gradient">专业短视频</span><br>代运营服务
+                    </h1>
+                    <p class="mt-6 text-lg text-white/70 max-w-xl">
+                        专注短视频线上运营与剪辑托管，从账号诊断、内容策划到数据投流，为您打造爆款账号，实现精准获客
+                    </p>
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="bg-gradient-to-r from-secondary to-accent hover:opacity-90 text-white px-8 py-3 rounded-md transition-all shadow-lg shadow-accent/30">
+                            立即开始合作
+                        </a>
+                        <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="border border-white/20 hover:bg-white/5 text-white px-8 py-3 rounded-md transition-colors">
+                            了解服务详情
+                        </a>
+                    </div>
+                    
+                    <!-- 数据亮点 -->
+                    <div class="mt-12 grid grid-cols-3 gap-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent">98%</div>
+                            <div class="text-sm text-white/60">客户满意度</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent">2000+</div>
+                            <div class="text-sm text-white/60">服务案例</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent">10x</div>
+                            <div class="text-sm text-white/60">平均流量增长</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-secondary to-accent rounded-xl blur opacity-30 group-hover:opacity-100 transition-all duration-1000"></div>
+                        <img src="https://picsum.photos/id/1/600/400"   alt="短视频代运营服务" class="relative rounded-xl shadow-2xl border border-dark/50">
+                        <div class="absolute -bottom-4 -right-4 glass-effect p-4 rounded-lg shadow-lg border border-white/10">
+                            <div class="flex items-center space-x-2">
+                                <i class="fa fa-line-chart text-accent text-xl"></i>
+                                <div>
+                                    <div class="font-bold">专业运营团队</div>
+                                    <div class="text-xs text-white/60">全程贴心服务</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心业务模块 -->
+    <section id="services" class="section-padding relative">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold">6大核心业务模块</h2>
+                <p class="mt-4 text-white/70 max-w-2xl mx-auto">全方位覆盖短视频运营全流程，为您提供专业、高效的一站式服务</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 账号诊断 -->
+                <div class="glass-effect rounded-xl shadow-md p-6 border border-white/10 card-hover">
+                    <div class="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-stethoscope text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">账号诊断</h3>
+                    <ul class="space-y-2 text-white/70">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>账号整体体检、违规/限流排查</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>数据拆解（播放/完播/互动/粉丝画像）</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>主页、人设、垂直度问题整改</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>竞品对标分析</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>出具书面诊断报告+落地优化方案</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 bg-white/5 rounded-md p-3">
+                        <div class="flex items-center">
+                            <i class="fa fa-lightbulb-o text-accent mr-2"></i>
+                            <p class="text-sm">作用：找出账号所有问题，对症下药</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-accent font-bold">¥98元/次</span>
+                        <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="text-accent hover:text-accent/80">
+                            了解详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 内容策划 -->
+                <div class="glass-effect rounded-xl shadow-md p-6 border border-white/10 card-hover">
+                    <div class="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-pencil-square-o text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">内容策划服务</h3>
+                    <ul class="space-y-2 text-white/70">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>账号定位+人设+风格整体定制</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>年度/月度内容方向规划</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>每周爆款选题库批量输出</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>每条视频：口播脚本+文案+标题+话题</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>热点、节日、活动借势内容策划</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 bg-white/5 rounded-md p-3">
+                        <div class="flex items-center">
+                            <i class="fa fa-lightbulb-o text-accent mr-2"></i>
+                            <p class="text-sm">作用：解决不知道拍什么、文案不会写、内容杂乱</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-accent font-bold">¥600元/周</span>
+                        <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="text-accent hover:text-accent/80">
+                            了解详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 拍摄剪辑 -->
+                <div class="glass-effect rounded-xl shadow-md p-6 border border-white/10 card-hover">
+                    <div class="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-video-camera text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">短视频剪辑服务</h3>
+                    <ul class="space-y-2 text-white/70">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>拍摄脚本、分镜脚本</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>精细化剪辑、节奏优化、去废话</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>字幕、封面、色调、BGM</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>品牌logo、卖点合规植入</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>视频修改调整</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 bg-white/5 rounded-md p-3">
+                        <div class="flex items-center">
+                            <i class="fa fa-lightbulb-o text-accent mr-2"></i>
+                            <p class="text-sm">作用：提升画面质感、拉高完播、增加专业度</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-accent font-bold">¥80-200元/条</span>
+                        <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="text-accent hover:text-accent/80">
+                            了解详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 全案代运营 -->
+                <div class="glass-effect rounded-xl shadow-md p-6 border border-white/10 card-hover">
+                    <div class="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-handshake-o text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">账号日常运营（托管运营）</h3>
+                    <ul class="space-y-2 text-white/70">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>定时发布、时段优化</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>评论、私信、互动维护</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>账号权重维护、合规风控</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>每日/每周数据统计复盘</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>引流引导、转化话术优化</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 bg-white/5 rounded-md p-3">
+                        <div class="flex items-center">
+                            <i class="fa fa-lightbulb-o text-accent mr-2"></i>
+                            <p class="text-sm">作用：稳定更新、养账号、促询盘成交</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-accent font-bold">¥980元/月</span>
+                        <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="text-accent hover:text-accent/80">
+                            了解详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 直播策划 -->
+                <div class="glass-effect rounded-xl shadow-md p-6 border border-white/10 card-hover">
+                    <div class="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-video-camera text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">直播脚本策划</h3>
+                    <ul class="space-y-2 text-white/70">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>品牌与产品介绍卖点</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>整体流程框架脚本</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>主播逐字话术稿</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>团队协同执行脚本</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>主播能力提升建议</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 bg-white/5 rounded-md p-3">
+                        <div class="flex items-center">
+                            <i class="fa fa-lightbulb-o text-accent mr-2"></i>
+                            <p class="text-sm">作用：直播思路、产品介绍、适合新手、避免违规</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-accent font-bold">¥98元/次</span>
+                        <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="text-accent hover:text-accent/80">
+                            了解详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 数据投流 -->
+                <div class="glass-effect rounded-xl shadow-md p-6 border border-white/10 card-hover">
+                    <div class="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-line-chart text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">流量投放服务</h3>
+                    <ul class="space-y-2 text-white/70">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>微信豆代投/指导（¥50/次或投放金额10%）</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>短视频流量代投流（快速起号，打造IP）</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>直播场观代投（ADQ腾讯广告代投）</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                            <span>对标账号拆解（¥100/账号）</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 bg-white/5 rounded-md p-3">
+                        <div class="flex items-center">
+                            <i class="fa fa-lightbulb-o text-accent mr-2"></i>
+                            <p class="text-sm">作用：精准获客，快速提升账号影响力</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-accent font-bold">按需付费</span>
+                        <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="text-accent hover:text-accent/80">
+                            了解详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 标准套餐 -->
+    <section id="packages" class="section-padding bg-dark/50 relative">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold">三套标准套餐</h2>
+                <p class="mt-4 text-white/70 max-w-2xl mx-auto">根据您的需求和预算，选择最适合的套餐方案</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 套餐A -->
+                <div class="glass-effect rounded-xl shadow-md overflow-hidden border border-white/10 card-hover">
+                    <div class="bg-gradient-to-r from-secondary/20 to-accent/20 p-6">
+                        <h3 class="text-xl font-bold">套餐A｜基础代运营</h3>
+                        <p class="text-white/70 mt-2">纯策划 + 运营</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-end mb-6">
+                            <span class="text-3xl font-bold text-accent">¥980</span>
+                            <span class="text-white/60 ml-2">/月</span>
+                        </div>
+                        
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>初期1次完整账号诊断</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>月度内容策划 + 每周选题</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>每条视频文案 + 标题 + 话题</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>客户自备素材，每月6条基础剪辑</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>日常发布 + 评论私信维护</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>月度数据复盘</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="bg-white/5 rounded-md p-4 mb-6">
+                            <p class="text-sm font-semibold mb-2">适合：</p>
+                            <p class="text-sm text-white/70">个体创作者、小型门店、预算有限的初创企业</p>
+                        </div>
+                        
+                        <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="block w-full text-center border border-accent text-accent hover:bg-accent/10 px-4 py-3 rounded-md transition-colors">
+                            选择此套餐
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 套餐B -->
+                <div class="glass-effect rounded-xl shadow-xl overflow-hidden border-2 border-accent relative card-hover">
+                    <div class="absolute top-0 right-0 bg-accent text-white text-xs px-3 py-1">
+                        性价比最高
+                    </div>
+                    <div class="bg-gradient-to-r from-secondary/30 to-accent/30 p-6">
+                        <h3 class="text-xl font-bold">套餐B｜标准代运营</h3>
+                        <p class="text-white/70 mt-2">主推爆款・含策划 + 剪辑</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-end mb-6">
+                            <span class="text-3xl font-bold text-accent">¥1980</span>
+                            <span class="text-white/60 ml-2">/月</span>
+                        </div>
+                        
+                        <p class="text-sm font-semibold mb-3">✅ 包含A套餐全部 +</p>
+                        
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>每月12条短视频精剪制作</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>统一视觉封面、字体、风格</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>精细化剪辑 + 调色 + 音效包装</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>全套口播脚本定制</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>热点节点内容免费策划</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>每周运营复盘 + 内容优化</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="bg-white/5 rounded-md p-4 mb-6">
+                            <p class="text-sm font-semibold mb-2">适合：</p>
+                            <p class="text-sm text-white/70">实体店、中小企业、需要稳定流量的品牌</p>
+                        </div>
+                        
+                        <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="block w-full text-center bg-gradient-to-r from-secondary to-accent hover:opacity-90 text-white px-4 py-3 rounded-md transition-all">
+                            选择此套餐
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 套餐C -->
+                <div class="glass-effect rounded-xl shadow-md overflow-hidden border border-white/10 card-hover">
+                    <div class="bg-gradient-to-r from-secondary/20 to-accent/20 p-6">
+                        <h3 class="text-xl font-bold">套餐C｜全案全包代运营</h3>
+                        <p class="text-white/70 mt-2">全托管</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-end mb-6">
+                            <span class="text-3xl font-bold text-accent">¥3980</span>
+                            <span class="text-white/60 ml-2">/月</span>
+                        </div>
+                        
+                        <p class="text-sm font-semibold mb-3">✅ 包含B套餐全部 +</p>
+                        
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>每月22条精品短视频</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>剧情/场景/案例多形式内容</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>品牌栏目化内容打造</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>限次数视频微调修改</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>专属运营1对1对接</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                <span>深度获客转化方案定制</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="bg-white/5 rounded-md p-4 mb-6">
+                            <p class="text-sm font-semibold mb-2">适合：</p>
+                            <p class="text-sm text-white/70">连锁品牌、中大型企业、高客单行业</p>
+                        </div>
+                        
+                        <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="block w-full text-center border border-accent text-accent hover:bg-accent/10 px-4 py-3 rounded-md transition-colors">
+                            选择此套餐
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 定制方案 -->
+    <section id="solutions" class="section-padding relative">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold">为您量身定制的合作方案</h2>
+                <p class="mt-4 text-white/70 max-w-2xl mx-auto">根据您的行业特点和需求，提供个性化解决方案</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 方案A -->
+                <div class="glass-effect rounded-xl shadow-md p-8 border border-white/10 card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-accent font-bold text-xl">A</span>
+                        </div>
+                        <h3 class="text-xl font-bold">纯素材加工（适合个人IP打造）</h3>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-white/70 mb-2">配置：</p>
+                        <p class="font-semibold text-accent">套餐A｜基础代运营（纯策划 + 运营）</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-white/70 mb-2">月度投入：</p>
+                        <p class="font-semibold text-accent">¥1,980</p>
+                    </div>
+                    
+                    <div>
+                        <p class="text-white/70 mb-2">合作模式：</p>
+                        <p class="text-white/80">您拍好/收集好素材，发给我，我负责剪辑文案和发布。</p>
+                    </div>
+                    
+                    <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="mt-6 inline-block bg-gradient-to-r from-secondary to-accent hover:opacity-90 text-white px-6 py-3 rounded-md transition-all">
+                        咨询方案详情
+                    </a>
+                </div>
+                
+                <!-- 方案B -->
+                <div class="glass-effect rounded-xl shadow-md p-8 border border-white/10 card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-accent font-bold text-xl">B</span>
+                        </div>
+                        <h3 class="text-xl font-bold">全能搭档，加速营（适合小型店铺起步）</h3>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-white/70 mb-2">配置：</p>
+                        <p class="font-semibold text-accent">套餐B｜标准代运营（主推爆款・含策划 + 剪辑）+微信豆微投</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-white/70 mb-2">首月投入：</p>
+                        <p class="font-semibold text-accent">¥300 + ¥3,980 = ¥4,280</p>
+                    </div>
+                    
+                    <div>
+                        <p class="text-white/70 mb-2">合作模式：</p>
+                        <p class="text-white/80">账号交给我们；您只需要提供拍摄的素材。全程不用您管数据和发布。全案运营一站式服务</p>
+                    </div>
+                    
+                    <a href="https://work.weixin.qq.com/kfid/kfc7f44cdd47c5ecd81" class="mt-6 inline-block bg-gradient-to-r from-secondary to-accent hover:opacity-90 text-white px-6 py-3 rounded-md transition-all">
+                        咨询方案详情
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 交付流程 -->
+    <section id="process" class="section-padding bg-dark/50 relative">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold">全线上交付流程</h2>
+                <p class="mt-4 text-white/70 max-w-2xl mx-auto">简单高效的合作流程，让您轻松管理账号运营</p>
+            </div>
+            
+            <div class="relative">
+                <!-- 连接线 -->
+                <div class="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-secondary to-accent/20 -translate-y-1/2 z-0"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-6 gap-6 relative z-10">
+                    <!-- 步骤1 -->
+                    <div class="glass-effect rounded-xl shadow-md p-6 text-center border border-white/10 card-hover">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center text-accent font-bold mx-auto mb-4">1</div>
+                        <h3 class="font-bold mb-2">建群沟通</h3>
+                        <p class="text-sm text-white/70">明确本周选题</p>
+                    </div>
+                    
+                    <!-- 步骤2 -->
+                    <div class="glass-effect rounded-xl shadow-md p-6 text-center border border-white/10 card-hover">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center text-accent font-bold mx-auto mb-4">2</div>
+                        <h3 class="font-bold mb-2">发送脚本</h3>
+                        <p class="text-sm text-white/70">您确认/或自行拍摄</p>
+                    </div>
+                    
+                    <!-- 步骤3 -->
+                    <div class="glass-effect rounded-xl shadow-md p-6 text-center border border-white/10 card-hover">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center text-accent font-bold mx-auto mb-4">3</div>
+                        <h3 class="font-bold mb-2">收取素材</h3>
+                        <p class="text-sm text-white/70">网盘/微信发送原片</p>
+                    </div>
+                    
+                    <!-- 步骤4 -->
+                    <div class="glass-effect rounded-xl shadow-md p-6 text-center border border-white/10 card-hover">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center text-accent font-bold mx-auto mb-4">4</div>
+                        <h3 class="font-bold mb-2">剪辑初稿</h3>
+                        <p class="text-sm text-white/70">48小时内出片</p>
+                    </div>
+                    
+                    <!-- 步骤5 -->
+                    <div class="glass-effect rounded-xl shadow-md p-6 text-center border border-white/10 card-hover">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center text-accent font-bold mx-auto mb-4">5</div>
+                        <h3 class="font-bold mb-2">修改定稿</h3>
+                        <p class="text-sm text-white/70">免费微调1次</p>
+                    </div>
+                    
+                    <!-- 步骤6 -->
+                    <div class="glass-effect rounded-xl shadow-md p-6 text-center border border-white/10 card-hover">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center text-accent font-bold mx-auto mb-4">6</div>
+                        <h3 class="font-bold mb-2">后台发布</h3>
+                        <p class="text-sm text-white/70">您授权或我代发</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特别说明 -->
+    <section class="section-padding relative">
+        <div class="container mx-auto px-4">
+            <div class="glass-effect rounded-xl shadow-md p-8 border border-white/10">
+                <h2 class="text-2xl font-bold mb-6">特别说明</h2>
+                
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <i class="fa fa-check-circle text-accent mt-1 mr-3"></i>
+                        <span>本报价仅限纯线上服务，不涉及任何线下见面、拍摄及差旅。</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-check-circle text-accent mt-1 mr-3"></i>
+                        <span>客户需自行准备拍摄设备（手机即可）及网络环境。</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-check-circle text-accent mt-1 mr-3"></i>
+                        <span>视频成片版权归客户所有，我方保留用于案例展示的权利（可协商）。</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-check-circle text-accent mt-1 mr-3"></i>
+                        <span>基础版适合低成本试错，先把账号做规范。</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-check-circle text-accent mt-1 mr-3"></i>
+                        <span>标准版是门店性价比最高，流量 + 询盘最稳定。</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-check-circle text-accent mt-1 mr-3"></i>
+                        <span>全案全包不用你操心，拍摄、文案、剪辑、运营全部我们负责。</span>
+                    </li>
+                </ul>
+                
+                <div class="mt-8 text-center">
+                    <p class="text-lg font-semibold">期待与您云端协作，做出下一个爆款！</p>
+                    <p class="text-white/70 mt-2">专注短视频线上运营与剪辑托管</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="section-padding bg-dark/50 relative">
+        <div class="container mx-auto px-4">
+            <div class="glass-effect rounded-xl shadow-md overflow-hidden border border-white/10">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-8 md:p-12">
+                        <h2 class="text-2xl font-bold mb-6">立即咨询，获取专属方案</h2>
+                        <p class="text-white/70 mb-8">留下您的联系方式，我们的专业顾问将在24小时内与您联系</p>
+                        <form class="space-y-4">
+
+                        </form>
+                    </div>
+                    
+                    <div class="md:w-1/2 bg-gradient-to-br from-primary to-dark p-8 md:p-12 flex flex-col justify-center border-t border-white/10 md:border-t-0 md:border-l">
+                        <h3 class="text-xl font-bold mb-6">联系方式</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <i class="fa fa-phone text-accent text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <p class="font-medium">咨询热线</p>
+                                    <p class="mt-1 text-white/80">400-XXXX-XXX</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fa fa-weixin text-accent text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <p class="font-medium">微信咨询</p>
+                                    <p class="mt-1 text-white/80">cvcbco</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fa fa-envelope text-accent text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <p class="font-medium">邮箱</p>
+                                    <p class="mt-1 text-white/80">contact@xxxmedia.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fa fa-clock-o text-accent text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <p class="font-medium">工作时间</p>
+                                    <p class="mt-1 text-white/80">周一至周日 9:00-22:00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-medium mb-4">合作伙伴</h4>
+                            <div class="flex flex-wrap gap-4">
+                                <div class="px-4 py-2 bg-white/5 rounded-full text-sm text-white/80">字节跳动</div>
+                                <div class="px-4 py-2 bg-white/5 rounded-full text-sm text-white/80">腾讯云</div>
+                                <div class="px-4 py-2 bg-white/5 rounded-full text-sm text-white/80">阿里云</div>
+                                <div class="px-4 py-2 bg-white/5 rounded-full text-sm text-white/80">百度AI</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark py-12 border-t border-white/10 relative">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
+                            <i class="fa fa-play-circle text-white text-xl"></i>
+                        </div>
+                        <span class="text-xl font-bold bg-gradient-to-r from-secondary to-accent text-gradient">燃火科技</span>
+                    </div>
+                    <p class="text-white/70 mb-6">专注短视频线上运营与剪辑托管，从账号诊断、内容策划到数据投流，为您打造爆款账号，实现精准获客</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white/70 hover:text-accent transition-colors">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="text-white/70 hover:text-accent transition-colors">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                        <a href="#" class="text-white/70 hover:text-accent transition-colors">
+                            <i class="fa fa-github"></i>
+                        </a>
+                        <a href="#" class="text-white/70 hover:text-accent transition-colors">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">核心业务</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-white/70 hover:text-accent transition-colors">账号诊断</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-accent transition-colors">内容策划</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-accent transition-colors">拍摄剪辑</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-accent transition-colors">全案代运营</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-accent transition-colors">数据投流</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">套餐方案</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-white/70 hover:text-accent transition-colors">基础代运营</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-accent transition-colors">标准代运营</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-accent transition-colors">全案全包代运营</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-accent transition-colors">纯素材加工方案</a></li>
+                        <li><a href="#" class="text-white/70 hover:text-accent transition-colors">全能搭档加速营</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">联系我们</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-accent mt-1 mr-3"></i>
+                            <span class="text-white/70">中国·深圳·科技园</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-phone text-accent mt-1 mr-3"></i>
+                            <span class="text-white/70">400-XXXX-XXX</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope text-accent mt-1 mr-3"></i>
+                            <span class="text-white/70">contact@xxxmedia.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-clock-o text-accent mt-1 mr-3"></i>
+                            <span class="text-white/70">周一至周日 9:00-22:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-white/10 text-center text-white/50 text-sm">
+                <p>© 2026 燃火科技 版权所有 | 专注短视频线上运营与剪辑托管</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-gradient-to-r from-secondary to-accent hover:opacity-90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 生成粒子动画
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            particlesContainer.appendChild(particle);
+        }
+        
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // 关闭移动端菜单
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 返回顶部按钮
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 表单提交处理
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('咨询信息已提交，我们将尽快与您联系！');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
